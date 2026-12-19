@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FreshCart
 
-## Getting Started
+A grocery e-commerce front end I built while learning Next.js. It loads products from a public demo API and has a home page, product pages, and a login and register flow.
 
-First, run the development server:
+There is no live demo: GitHub Pages cannot host a Next.js app, so this runs locally or on a Node host such as Vercel.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## What it does
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Home page with a banner carousel, a categories section and a grid of products loaded from the API.
+- Product page at `/productDetails/[id]`: image gallery, brand, category, title, rating and price.
+- Register page with client-side validation (name, email, password, confirm password, phone) that creates an account on the demo API.
+- Login page that signs in through NextAuth with a credentials provider, keeps the session and shows a toast on success or failure.
+- A route guard that sends a signed-out visitor to the login page.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Not built yet
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- The cart, brand and category pages are placeholders, so nothing can be added to a cart yet.
+- The page title and description in `src/app/layout.tsx` are still the create-next-app defaults.
 
-## Learn More
+## Built with
 
-To learn more about Next.js, take a look at the following resources:
+- Next.js 16 with the App Router, and React 19
+- TypeScript
+- Tailwind CSS v4
+- shadcn/ui components on Radix
+- react-hook-form with Zod for the forms
+- NextAuth v4 with a credentials provider
+- Swiper for the banner carousel
+- Sonner for toasts and lucide-react for icons
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Data and accounts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Everything comes from Route Academy's public demo API at `https://ecommerce.routemisr.com/api/v1`: products, categories, sign in and sign up. There is no backend in this repo. The login page needs an account on that API, and the register page creates one.
 
-## Deploy on Vercel
+## Run it locally
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Clone the repo and install:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   ```bash
+   git clone https://github.com/elsaker5/ecommerce.git
+   cd ecommerce
+   npm install
+   ```
+
+2. Create a `.env.local` file in the project root with a secret for NextAuth:
+
+   ```
+   NEXTAUTH_SECRET=any-long-random-string
+   ```
+
+3. Start the dev server:
+
+   ```bash
+   npm run dev
+   ```
+
+4. Open http://localhost:3000.
+
+## About
+
+I am learning front-end development and this was my first Next.js project: the App Router, server components, server actions, NextAuth and typed API calls.
