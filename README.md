@@ -10,7 +10,7 @@ There is no live demo: GitHub Pages cannot host a Next.js app, so this runs loca
 - Product page at `/productDetails/[id]`: image gallery, brand, category, title, rating and price.
 - Register page with client-side validation (name, email, password, confirm password, phone) that creates an account on the demo API.
 - Login page that signs in through NextAuth with a credentials provider, keeps the session and shows a toast on success or failure.
-- A route guard that sends a signed-out visitor to the login page.
+- A route guard is written in `src/proxy/proxy.ts`, but it is not wired up as middleware yet, so no page is actually protected.
 
 ## Not built yet
 
